@@ -7,6 +7,9 @@ type Product = {
 export default async function sitemap():Promise<MetadataRoute.Sitemap> {
     const baseUrl = 'https://ezyshop-beige.vercel.app'
     const response = await fetch('https://dummyjson.com/products?limit=194&skip=0');
+    if(!response.ok){
+        throw new Error("Failed to fetch products for sitemap");
+    }
     const data: { products: Product[] } = await response.json();
     const productUrls: MetadataRoute.Sitemap = data.products.map((product) => ({
         url: `${baseUrl}/products/${product.id}`,
