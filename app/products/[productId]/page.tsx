@@ -18,9 +18,9 @@ async function getProductDetails(productId: string) {
     const response = await fetch(`https://dummyjson.com/products/${productId}`,
         {next: {revalidate: 30,tags: [`product-${productId}`],},}
     );
-    if (!response.ok) {
-        throw new Error('Failed to fetch product');
-    }
+    // if (!response.ok) {
+    //     throw new Error('Failed to fetch product');
+    // }
     return response.json();
 }
 
