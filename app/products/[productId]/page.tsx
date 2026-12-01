@@ -5,7 +5,7 @@ import { Suspense } from "react";
 export const revalidate = 30;
 //for pregenerated pages
 export async function generateStaticParams() {
-    const response = await fetch('https://dummyjson.com/products?limit=0');
+    const response = await fetch('https://dummyjson.com/products?limit=194');
     const data = await response.json();
     return data.products.map(
         (product: { id: number }) => ({
