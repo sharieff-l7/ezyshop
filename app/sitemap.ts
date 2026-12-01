@@ -1,12 +1,13 @@
 
 import type { MetadataRoute } from 'next';
+import { siteUrl } from '@/lib/site';
 
 type Product = {
   id: number;
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://ezyshop-beige.vercel.app';
+  const baseUrl = siteUrl;
 
   let productUrls: MetadataRoute.Sitemap = [];
 

@@ -2,6 +2,8 @@ import Image from "next/image";
 import AddToCartButton from "@/components/molecules/addToCartButton";
 import { Suspense } from "react";
 import ProductJsonLd from "@/components/ProductJsonLd";
+import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site";
 
 export const revalidate = 30;
 //for pregenerated pages
@@ -25,6 +27,32 @@ async function getProductDetails(productId: string) {
     return response.json();
 }
 
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ productId: string }>;
+}): Promise<Metadata> {
+    const { productId } = await params;
+
+    try {
+        const product = await getProductDetails(productId);
+
+        return {
+            title: product.title,
+            description: product.description,
+            alternates: {
+                canonical: `/products/${productId}`,
+            },
+        };
+    } catch {
+        return {
+            alternates: {
+                canonical: `/products/${productId}`,
+            },
+        };
+    }
+}
+
 async function ProductContent({ params, }: {params:{productId:string}}) {
     const { productId } = await params;
     let product = await getProductDetails(productId);
@@ -38,7 +66,7 @@ async function ProductContent({ params, }: {params:{productId:string}}) {
                 price={product.price}
                 brand={product.brand}
                 inStock={product.stock > 0}
-                url={`https://ezyshop-beige.vercel.app/products/${productId}`}
+                url={`${siteUrl}/products/${productId}`}
             />
             {new Date().toLocaleTimeString()}
             <div className="mx-auto max-w-7xl">

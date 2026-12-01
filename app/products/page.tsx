@@ -1,5 +1,13 @@
 import ProductList from "@/features/products/components/productList";
 import { Product } from "@/lib/types";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Products",
+  alternates: {
+    canonical: "/products",
+  },
+};
 
 export const revalidate = 30;
 

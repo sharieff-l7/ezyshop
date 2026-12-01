@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Footer from "@/features/footer/footer";
 import Header from "@/features/header/header";
 import Providers from "./providers"
+import { siteUrl } from "@/lib/site";
 
 import "./globals.css";
 
@@ -19,6 +20,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "EzyShop",
   description: "EzyShop - Your one-stop destination for all your shopping needs",
+  metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
