@@ -1,6 +1,7 @@
 import Image from "next/image";
 import AddToCartButton from "@/components/molecules/addToCartButton";
 import { Suspense } from "react";
+import ProductJsonLd from "@/components/ProductJsonLd";
 
 export const revalidate = 30;
 //for pregenerated pages
@@ -29,6 +30,16 @@ async function ProductContent({ params, }: {params:{productId:string}}) {
     let product = await getProductDetails(productId);
     return (
         <main className="min-h-screen bg-gray-50 px-4 py-10 sm:px-6 lg:px-10">
+            <ProductJsonLd
+                id={product.id}
+                title={product.title}
+                description={product.description}
+                image={product.thumbnail}
+                price={product.price}
+                brand={product.brand}
+                inStock={product.stock > 0}
+                url={`https://ezyshop-beige.vercel.app/products/${productId}`}
+            />
             {new Date().toLocaleTimeString()}
             <div className="mx-auto max-w-7xl">
                 <div className="space-y-4">
