@@ -3,9 +3,14 @@ import { Product } from "@/lib/types";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Products",
+  title: "Shop Products",
+  description: "Browse EzyShop products, filter by price and rating, and find the right deal.",
   alternates: {
     canonical: "/products",
+  },
+  openGraph: {
+    title: "Shop Products | EzyShop",
+    description: "Browse EzyShop products, filter by price and rating, and find the right deal.",
   },
 };
 
@@ -49,7 +54,9 @@ export default async function Products({searchParams}:{searchParams:Promise<{q?:
     const data = await getProducts(q);
     return (
         <>
-          {new Date().toLocaleTimeString()}
+          <h1 className="sr-only">
+            {q ? `Search results for ${q}` : "Shop all products"}
+          </h1>
           <ProductList
             products={data.products}
             limit={data.limit}

@@ -3,8 +3,6 @@ export const dynamic = "force-static";
 export default async function ContactPage() {
   return (
     <main className="min-h-screen bg-gray-50 px-6 py-12">
-              {new Date().toLocaleTimeString()}
-
       <div className="mx-auto max-w-6xl">
         <h1 className="text-center text-4xl font-bold">
           Contact Us

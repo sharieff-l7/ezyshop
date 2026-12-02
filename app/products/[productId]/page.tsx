@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import ProductJsonLd from "@/components/ProductJsonLd";
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/site";
+import { cache } from "react";
 
 export const revalidate = 30;
 //for pregenerated pages
@@ -17,7 +18,7 @@ export const revalidate = 30;
 //     );
 // }
 
-async function getProductDetails(productId: string) {
+const getProductDetails = cache(async (productId: string) => {
     const response = await fetch(`https://dummyjson.com/products/${productId}`,
         {next: {revalidate: 30,tags: [`product-${productId}`],},}
     );
@@ -25,7 +26,7 @@ async function getProductDetails(productId: string) {
         throw new Error('Failed to fetch product');
     }
     return response.json();
-}
+});
 
 export async function generateMetadata({
     params,
@@ -42,6 +43,24 @@ export async function generateMetadata({
             description: product.description,
             alternates: {
                 canonical: `/products/${productId}`,
+            },
+            openGraph: {
+                type: "website",
+                title: product.title,
+                description: product.description,
+                url: `${siteUrl}/products/${productId}`,
+                images: [
+                    {
+                        url: product.thumbnail,
+                        alt: product.title,
+                    },
+                ],
+            },
+            twitter: {
+                card: "summary_large_image",
+                title: product.title,
+                description: product.description,
+                images: [product.thumbnail],
             },
         };
     } catch {
@@ -67,8 +86,9 @@ async function ProductContent({ params, }: {params:{productId:string}}) {
                 brand={product.brand}
                 inStock={product.stock > 0}
                 url={`${siteUrl}/products/${productId}`}
+                rating={product.rating}
+                reviewCount={product.reviews?.length}
             />
-            {new Date().toLocaleTimeString()}
             <div className="mx-auto max-w-7xl">
                 <div className="space-y-4">
                     <div className="flex h-[420px] items-center justify-center rounded-2xl bg-gray-50 p-6">

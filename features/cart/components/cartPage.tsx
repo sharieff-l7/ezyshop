@@ -27,7 +27,6 @@ export default function CartPage() {
 
   return (
     <main className="min-h-screen bg-gray-50 px-4 py-10 sm:px-6 lg:px-10">
-      {new Date().toLocaleTimeString()}
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <div>
